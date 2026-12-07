@@ -1,0 +1,165 @@
+/* ---------- Story ---------- */
+
+.story {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.storyTitle {
+  margin: 1rem 0 1.75rem;
+  font-size: var(--fs-2xl);
+}
+
+.para {
+  color: var(--text-muted);
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+}
+
+.para + .para {
+  margin-top: 1.25rem;
+}
+
+.closing {
+  margin-top: 2rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--lime);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.brandCard {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.brandCard::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 30px solid rgba(13, 20, 13, 0.07);
+}
+
+.cardLogo {
+  width: min(100%, 230px);
+  height: auto;
+}
+
+.cardList {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(13, 20, 13, 0.18);
+}
+
+.cardList a {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(13, 20, 13, 0.18);
+  font-weight: 700;
+  transition: padding 0.3s var(--ease);
+}
+
+.cardList a:hover {
+  padding-left: 0.4rem;
+}
+
+.cardList span {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  opacity: 0.6;
+  padding-top: 0.2em;
+}
+
+.cardMotto {
+  margin-top: 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  line-height: 1.25;
+}
+
+/* ---------- Approach ---------- */
+
+.approachTitle {
+  margin-top: 1rem;
+  font-size: var(--fs-2xl);
+}
+
+.steps {
+  list-style: none;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.step {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.step:hover {
+  background: var(--ink);
+  color: var(--text-on-dark);
+  transform: translateY(-4px);
+}
+
+.step:hover .stepText {
+  color: var(--text-on-dark-muted);
+}
+
+.step:hover .stepWord {
+  color: var(--lime);
+}
+
+.stepNum {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stepWord {
+  margin-top: 2.5rem;
+  font-size: var(--fs-xl);
+  transition: color 0.35s var(--ease);
+}
+
+.stepText {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  transition: color 0.35s var(--ease);
+}
+
+@media (max-width: 900px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .brandCard {
+    position: relative;
+    top: 0;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,68 @@
+.float {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  height: 58px;
+  min-width: 58px;
+  padding: 0 17px;
+  gap: 0;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 14px 34px -12px rgba(37, 211, 102, 0.75), 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s var(--ease), gap 0.35s var(--ease), padding 0.35s var(--ease);
+}
+
+.float svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  transition: max-width 0.35s var(--ease);
+}
+
+.float:hover,
+.float:focus-visible {
+  transform: translateY(-3px);
+  gap: 0.55rem;
+  padding-right: 22px;
+}
+
+.float:hover .label,
+.float:focus-visible .label {
+  max-width: 140px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid #25d366;
+    animation: pulse 2.6s var(--ease) infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}

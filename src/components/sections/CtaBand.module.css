@@ -1,0 +1,56 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 36px solid rgba(13, 20, 13, 0.08);
+  pointer-events: none;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  max-width: 16ch;
+}
+
+.text {
+  margin-top: 1rem;
+  max-width: 48ch;
+  color: rgba(13, 20, 13, 0.78);
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 820px) {
+  .band {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions,
+  .actions :global(.btn) {
+    width: 100%;
+  }
+}

@@ -1,0 +1,108 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(13, 20, 13, 0.09) 1px, transparent 0) 0 0 / 26px 26px,
+    var(--paper);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.crumbs ol {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  opacity: 0.5;
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-size: var(--fs-3xl);
+  max-width: 15ch;
+}
+
+.intro {
+  margin-top: 1.5rem;
+  max-width: 56ch;
+  font-size: var(--fs-lg);
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  right: -90px;
+  top: 50%;
+  width: clamp(260px, 34vw, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: clamp(28px, 4vw, 54px) solid var(--lime);
+  transform: translateY(-50%);
+  opacity: 0.9;
+}
+
+.dot {
+  position: absolute;
+  right: clamp(140px, 26vw, 400px);
+  bottom: 18%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: float 9s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-46%) rotate(6deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .ring {
+    right: -140px;
+    top: 14%;
+    opacity: 0.35;
+  }
+
+  .dot {
+    display: none;
+  }
+}

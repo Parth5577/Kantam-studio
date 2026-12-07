@@ -1,0 +1,69 @@
+.visual {
+  position: relative;
+  margin: 0;
+  min-height: 520px;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--ink);
+  isolation: isolate;
+}
+
+.art,
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art {
+  max-width: none;
+}
+
+.overlay {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: rgba(13, 20, 13, 0.78);
+  border: 1px solid var(--line-dark);
+  color: var(--text-on-dark);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .overlay {
+    background: rgba(13, 20, 13, 0.6);
+    backdrop-filter: blur(14px) saturate(1.3);
+  }
+}
+
+.kicker {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.big {
+  margin: 0.5rem 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+
+@media (max-width: 560px) {
+  .visual {
+    min-height: 480px;
+  }
+
+  .overlay :global(.btn) {
+    width: 100%;
+  }
+}

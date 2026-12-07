@@ -1,0 +1,196 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-sm);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Oversized faint wordmark texture */
+.footer::before {
+  content: "KANTAM";
+  position: absolute;
+  right: -2vw;
+  bottom: -0.18em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(6rem, 20vw, 18rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(206, 220, 40, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer > * {
+  position: relative;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.statement {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-on-dark);
+}
+
+.topActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.1fr 1.2fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.brand {
+  display: inline-block;
+}
+
+.logo {
+  width: 170px;
+  height: auto;
+}
+
+.tagline {
+  margin-top: 1.25rem;
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.about {
+  margin-top: 0.6rem;
+  max-width: 34ch;
+}
+
+.socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.socials a {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  color: var(--text-on-dark);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.socials a:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.socials svg {
+  width: 18px;
+  height: 18px;
+}
+
+.heading {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+  margin-bottom: 1.25rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.list a {
+  transition: color 0.2s var(--ease);
+  background: linear-gradient(var(--lime), var(--lime)) 0 100% / 0 1px no-repeat;
+  transition: color 0.2s var(--ease), background-size 0.3s var(--ease);
+}
+
+.list a:hover {
+  color: var(--lime);
+  background-size: 100% 1px;
+}
+
+.contactList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.contactList svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--lime);
+}
+
+.contactList address {
+  font-style: normal;
+}
+
+.email {
+  word-break: break-all;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-xs);
+}
+
+.bottom a {
+  color: var(--text-on-dark);
+  font-weight: 700;
+}
+
+.bottom a:hover {
+  color: var(--lime);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topActions,
+  .topActions :global(.btn) {
+    width: 100%;
+  }
+}
